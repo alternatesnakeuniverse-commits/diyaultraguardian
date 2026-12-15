@@ -1,0 +1,9 @@
+{
+  "name": "DIYA ULTRA GUARDIAN",
+  "short_name": "DIYA GUARD",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0b15",
+  "theme_color": "#100d20",
+  "description": "Human-controlled personal digital safety companion"
+}

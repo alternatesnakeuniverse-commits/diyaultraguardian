@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>DIYA ULTRA GUARDIAN</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0c0b15;--panel:#171426;--panel2:#211c35;--gold:#e6c36a;--text:#f5f1ff;--muted:#aaa3bd;--line:#39314f;--green:#65d6a3;--red:#ff727e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#30234f 0,#0c0b15 48%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.logo{width:54px;height:54px;border:1px solid #8069b8;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#38295c,#171426);font-size:27px;box-shadow:0 0 28px #8069b833}
+h1{font-size:19px;letter-spacing:1.5px;margin:0;color:var(--gold)}.sub{font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.hero,.card{background:linear-gradient(145deg,#1d1930,#13111f);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+.hero{text-align:center;padding:25px 18px}.shield{width:100px;height:100px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;border:1px solid #8d76c6;background:#2a2142;box-shadow:0 0 35px #8d76c633;font-size:48px}
+h2{font-size:18px;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+.status{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:13px;margin-top:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:108px}.tile .ico{font-size:22px}.tile strong{display:block;margin:8px 0 4px;font-size:14px}.tile span{font-size:12px;color:var(--muted);line-height:1.4}
+button{border:0;border-radius:12px;padding:13px 15px;font-weight:650;background:var(--gold);color:#211a0b;width:100%;font-size:14px;margin-top:10px}
+button.secondary{background:#302846;color:var(--text);border:1px solid #55476e}
+input{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#0e0c18;color:var(--text);margin-top:8px}
+.note{border-left:3px solid var(--gold);padding:10px 12px;background:#211b2e;border-radius:8px;color:#d8d0e8;font-size:12px;line-height:1.55}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">🛡️</div><div><h1>DIYA ULTRA GUARDIAN</h1><div class="sub">YOUR PERSONAL SAFETY COMPANION</div></div></header>
+<section class="hero">
+<div class="shield">🛡️</div>
+<h2>Human First. Always.</h2>
+<div class="muted">Tumhari digital safety ke liye ek simple control center.</div>
+<div class="status"><i class="dot"></i> Guardian interface ready</div>
+</section>
+<section class="card">
+<h2>Emergency contact</h2>
+<div class="muted">Yahan kisi bharosemand vyakti ka number save karo. SOS bhejne se pehle tumhare phone ka messaging app khulega; message tum khud bhejoge.</div>
+<input id="phone" type="tel" inputmode="tel" placeholder="Emergency contact number">
+<button onclick="saveContact()">Contact save karo</button>
+<button class="secondary" onclick="sendSOS()">SOS message taiyar karo</button>
+<div class="muted" id="contactStatus" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>Safety tools</h2>
+<div class="grid">
+<div class="tile"><div class="ico">🔗</div><strong>Link safety</strong><span>Anjaan links par click na karo; URL aur sender verify karo.</span></div>
+<div class="tile"><div class="ico">🔐</div><strong>Account safety</strong><span>Unique passwords aur two-step verification use karo.</span></div>
+<div class="tile"><div class="ico">📱</div><strong>App permissions</strong><span>Settings mein camera, mic aur location permissions review karo.</span></div>
+<div class="tile"><div class="ico">🧩</div><strong>App updates</strong><span>Android aur apps ko official updates par rakho.</span></div>
+<div class="tile"><div class="ico">🧠</div><strong>AI safety</strong><span>AI ko OTP, password ya private keys kabhi mat do.</span></div>
+<div class="tile"><div class="ico">🧍</div><strong>Human control</strong><span>Guardian tumhari permission ke bina device settings nahi badlega.</span></div>
+</div>
+</section>
+<section class="card">
+<h2>Device protection check</h2>
+<div class="muted">Ye page phone ko scan nahi karta. Neeche Android ke official settings kholne ke shortcuts hain.</div>
+<button class="secondary" onclick="openSettingsHelp()">Permission settings kaise kholen</button>
+<button class="secondary" onclick="openPlayProtect()">Google Play Protect kholen</button>
+<div class="note" style="margin-top:12px">Seema: ye pehla prototype hai, full antivirus ya autonomous AI nahi. Ye doosre apps ko monitor, malware remove, ya phone ka control nahi le sakta.</div>
+</section>
+<footer>DIYA ULTRA GUARDIAN • Prototype 0.1 • Human-controlled safety</footer>
+</main>
+<script>
+function saveContact(){const n=document.getElementById('phone').value.trim();if(!n){document.getElementById('contactStatus').textContent='Pehle number enter karo.';return}localStorage.setItem('diya_emergency_contact',n);document.getElementById('contactStatus').textContent='Is browser mein contact save ho gaya.'}
+function sendSOS(){const n=document.getElementById('phone').value.trim()||localStorage.getItem('diya_emergency_contact')||'';if(!n){alert('Pehle emergency contact number enter karo.');return}const msg=encodeURIComponent('Mujhe madad chahiye. Kripya mujhse turant sampark karein.');location.href='sms:'+encodeURIComponent(n)+'?body='+msg}
+function openSettingsHelp(){alert('Samsung phone: Settings → Security and privacy → Permission manager. Yahan Camera, Microphone aur Location permissions review karo. Menu ka naam software version ke hisaab se badal sakta hai.')}
+function openPlayProtect(){alert('Google Play Store → profile icon → Play Protect → Scan.')}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const saved=localStorage.getItem('diya_emergency_contact');if(saved){document.getElementById('phone').value=saved;document.getElementById('contactStatus').textContent='Saved contact is browser mein available hai.'}
+</script></body></html>
